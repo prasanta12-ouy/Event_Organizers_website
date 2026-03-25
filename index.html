@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Planora — Plan. Promote. Experience.</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a class="nav-logo" href="#" onclick="showPage('home');return false;">
+      <span class="logo-icon"><i class="fa-solid fa-bolt-lightning"></i></span>
+      <span>Planora</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a class="nav-link active" href="#" onclick="showPage('home');return false;">Home</a></li>
+      <li><a class="nav-link" href="#" onclick="showPage('events');return false;">Events</a></li>
+      <li><a class="nav-link" href="#" onclick="showPage('home');setTimeout(()=>scrollToSection('categories'),120);return false;">Categories</a></li>
+      <li><a class="nav-link" href="#" onclick="showPage('calendar');return false;">Calendar</a></li>
+      <li><a class="nav-link" href="#" onclick="showPage('dashboard');return false;">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+      <button class="btn btn-ghost" id="login-btn" onclick="openModal('login-modal')">Login</button>
+      <button class="btn btn-primary" id="signup-btn" onclick="openModal('signup-modal')">Sign Up</button>
+      <div class="user-menu" id="user-menu" style="display:none">
+        <button class="user-avatar-btn" onclick="toggleUserDropdown()">
+          <span class="u-ava"><i class="fa-solid fa-user"></i></span>
+          <span id="user-name-nav">User</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="user-dropdown" id="user-dropdown">
+          <a href="#" onclick="showPage('dashboard');return false;"><i class="fa-solid fa-gauge"></i>Dashboard</a>
+          <a href="#" onclick="showPage('dashboard');switchTab('my-bookings');return false;"><i class="fa-solid fa-ticket"></i>My Bookings</a>
+          <a href="#" onclick="showPage('dashboard');switchTab('settings');return false;"><i class="fa-solid fa-gear"></i>Settings</a>
+          <hr/>
+          <a class="logout-link" href="#" onclick="logout();return false;"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ══════════════ PAGE: HOME ══════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-slides" id="hero-slides">
+        <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1800&h=1000&fit=crop&q=80')"></div>
+        <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1800&h=1000&fit=crop&q=80')"></div>
+        <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1800&h=1000&fit=crop&q=80')"></div>
+        <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=1800&h=1000&fit=crop&q=80')"></div>
+        <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1800&h=1000&fit=crop&q=80')"></div>
+      </div>
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fa-solid fa-star"></i> &nbsp;#1 Event Platform in India</div>
+        <h1 class="hero-title">Plan, Promote &amp;<br><span class="hero-accent">Experience Events</span><br>Like Never Before</h1>
+        <p class="hero-sub">Discover thousands of live events near you or create your own. Seamless booking, real-time updates, unforgettable memories.</p>
+        <div class="hero-btns">
+          <button class="btn btn-hero-primary btn-lg" onclick="showPage('events')"><i class="fa-solid fa-compass"></i>Explore Events</button>
+          <button class="btn btn-hero-outline btn-lg" onclick="showPage('create')"><i class="fa-solid fa-plus"></i>Create Event</button>
+        </div>
+        <div class="hero-stats">
+          <div class="h-stat"><strong>50K+</strong><span>Events</span></div>
+          <div class="h-divider"></div>
+          <div class="h-stat"><strong>1.2M</strong><span>Attendees</span></div>
+          <div class="h-divider"></div>
+          <div class="h-stat"><strong>180+</strong><span>Cities</span></div>
+        </div>
+      </div>
+
+      <div class="hero-cards">
+        <div class="hcard hcard-main">
+          <img alt="Event" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=320&h=180&fit=crop"/>
+          <div class="hcard-info">
+            <strong>Summer Music Fest 2025</strong>
+            <span><i class="fa-regular fa-calendar"></i> Jun 15 · MMRDA Grounds</span>
+          </div>
+        </div>
+        <div class="hcard hcard-booked">
+          <i class="fa-solid fa-ticket" style="color:var(--primary);font-size:1.3rem"></i>
+          <div><strong>Booked!</strong><small>2 tickets confirmed</small></div>
+        </div>
+        <div class="hcard hcard-attending">
+          <div class="mini-avs">
+            <span class="mav" style="background:#ff6b6b">A</span>
+            <span class="mav" style="background:#4ecdc4">B</span>
+            <span class="mav" style="background:#ffd93d;color:#333">C</span>
+          </div>
+          <small>+2.4K attending</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-dots" id="slide-dots">
+      <span class="sdot active" onclick="goSlide(0)"></span>
+      <span class="sdot" onclick="goSlide(1)"></span>
+      <span class="sdot" onclick="goSlide(2)"></span>
+      <span class="sdot" onclick="goSlide(3)"></span>
+      <span class="sdot" onclick="goSlide(4)"></span>
+    </div>
+    <button class="slide-arrow arrow-prev" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="slide-arrow arrow-next" onclick="nextSlide()"><i class="fa-solid fa-chevron-right"></i></button>
+  </section>
+
+  <!-- FEATURED EVENTS -->
+  <section class="section" id="featured">
+    <div class="container">
+      <div class="section-header">
+        <div class="sec-tag">🔥 Hot Right Now</div>
+        <h2>Featured Events</h2>
+        <p>Handpicked experiences you don't want to miss</p>
+      </div>
+      <div class="events-grid" id="featured-events-grid"></div>
+      <div class="center-btn"><button class="btn btn-outline" onclick="showPage('events')">View All Events <i class="fa-solid fa-arrow-right"></i></button></div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section bg-soft" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <div class="sec-tag">🗂 Browse By</div>
+        <h2>Event Categories</h2>
+        <p>Find exactly what excites you</p>
+      </div>
+      <div class="categories-grid" id="categories-grid"></div>
+    </div>
+  </section>
+
+  <!-- UPCOMING EVENTS -->
+  <section class="section" id="upcoming">
+    <div class="container">
+      <div class="section-header">
+        <div class="sec-tag">📅 Coming Soon</div>
+        <h2>Upcoming Events</h2>
+        <p>Mark your calendar — these are happening next</p>
+      </div>
+      <div class="upcoming-list" id="upcoming-list"></div>
+      <div class="center-btn" style="margin-top:32px"><button class="btn btn-outline" onclick="showPage('events')">See All Upcoming <i class="fa-solid fa-arrow-right"></i></button></div>
+    </div>
+  </section>
+
+  
+  <!-- TESTIMONIALS -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <div class="sec-tag">💬 People Love Us</div>
+        <h2>What Attendees Say</h2>
+        <p>Real reviews from our community of event-goers and organizers</p>
+      </div>
+
+      <!-- Rating summary bar -->
+      <div class="rating-bar">
+        <div class="rb-score">
+          <div class="rb-num">4.9</div>
+          <div class="rb-stars">★★★★★</div>
+          <div class="rb-label">2,400+ reviews</div>
+        </div>
+        <div class="rb-breakdown">
+          <div class="rb-row"><span>5★</span><div class="rb-track"><div class="rb-fill" style="width:82%"></div></div><span>82%</span></div>
+          <div class="rb-row"><span>4★</span><div class="rb-track"><div class="rb-fill" style="width:12%"></div></div><span>12%</span></div>
+          <div class="rb-row"><span>3★</span><div class="rb-track"><div class="rb-fill" style="width:4%"></div></div><span>4%</span></div>
+          <div class="rb-row"><span>2★</span><div class="rb-track"><div class="rb-fill" style="width:1%"></div></div><span>1%</span></div>
+          <div class="rb-row"><span>1★</span><div class="rb-track"><div class="rb-fill" style="width:1%"></div></div><span>1%</span></div>
+        </div>
+      </div>
+
+      <!-- Row 1 -->
+      <div class="t-grid">
+        <div class="t-card">
+          <div class="t-top"><span class="t-badge"><i class="fa-solid fa-music"></i> Music Festival</span><span class="t-stars">★★★★★</span></div>
+          <p>"Found an incredible jazz festival through Eventify. Booking was seamless and the experience was absolutely unforgettable. 10/10 would use again!"</p>
+          <div class="t-author"><div class="t-av" style="background:linear-gradient(135deg,#667eea,#764ba2)">S</div><div><strong>Shreya Patel</strong><small>Mumbai · 12 events attended</small></div></div>
+        </div>
+        <div class="t-card t-featured">
+          <div class="t-top"><span class="t-badge t-badge-light"><i class="fa-solid fa-calendar-plus"></i> Organizer</span><span class="t-stars">★★★★★</span></div>
+          <p>"Eventify completely transformed how I manage bookings. The dashboard is clean, reporting is powerful, support is outstanding. Our sales jumped 40%!"</p>
+          <div class="t-author"><div class="t-av" style="background:linear-gradient(135deg,#f093fb,#f5576c)">R</div><div><strong>Rahul Mehta</strong><small>Delhi · Organizer since 2023</small></div></div>
+        </div>
+        <div class="t-card">
+          <div class="t-top"><span class="t-badge"><i class="fa-solid fa-laptop-code"></i> Tech Conference</span><span class="t-stars">★★★★★</span></div>
+          <p>"Used Eventify for our college tech fest with 2,000+ attendees. Super easy setup, great UI, and the real-time dashboards were incredibly helpful!"</p>
+          <div class="t-author"><div class="t-av" style="background:linear-gradient(135deg,#4ecdc4,#44a08d)">P</div><div><strong>Priya Sharma</strong><small>Bengaluru · 8 events attended</small></div></div>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="t-grid" style="margin-top:20px">
+        <div class="t-card">
+          <div class="t-top"><span class="t-badge"><i class="fa-solid fa-utensils"></i> Food Festival</span><span class="t-stars">★★★★★</span></div>
+          <p>"The food carnival booking was buttery smooth. Got tickets in 2 minutes, digital pass on my phone — no printing, no queues. Absolutely love it!"</p>
+          <div class="t-author"><div class="t-av" style="background:linear-gradient(135deg,#f7971e,#ffd200)">A</div><div><strong>Anika Desai</strong><small>Pune · 5 events attended</small></div></div>
+        </div>
+        <div class="t-card">
+          <div class="t-top"><span class="t-badge"><i class="fa-solid fa-person-running"></i> Sports Event</span><span class="t-stars">★★★★☆</span></div>
+          <p>"Registered for the Bengaluru Marathon through Eventify. Registration was flawless, reminders were timely, and race-day check-in was instant!"</p>
+          <div class="t-author"><div class="t-av" style="background:linear-gradient(135deg,#11998e,#38ef7d)">V</div><div><strong>Vikram Nair</strong><small>Bengaluru · 15 events attended</small></div></div>
+        </div>
+        <div class="t-card t-featured">
+          <div class="t-top"><span class="t-badge t-badge-light"><i class="fa-solid fa-palette"></i> Art Exhibition</span><span class="t-stars">★★★★★</span></div>
+          <p>"As a first-time organizer, Eventify held my hand through everything. The attendee communication tools alone are worth it. Totally recommend!"</p>
+          <div class="t-author"><div class="t-av" style="background:linear-gradient(135deg,#fc466b,#3f5efb)">N</div><div><strong>Nisha Kapoor</strong><small>Jaipur · Organizer, 3 events</small></div></div>
+        </div>
+      </div>
+
+      <!-- Row 3: Wide quote cards -->
+      <div class="t-wide-grid" style="margin-top:20px">
+        <div class="t-wide-card">
+          <i class="fa-solid fa-quote-left t-quote-icon"></i>
+          <p>"Eventify is the best platform I've used in 6 years of event management. The analytics alone save me 5 hours a week. Absolutely indispensable tool."</p>
+          <div class="t-author" style="margin-top:14px"><div class="t-av" style="background:linear-gradient(135deg,#4776E6,#8E54E9)">K</div><div><strong>Karan Malhotra</strong><small>Chennai · Corporate Events Manager</small></div></div>
+          <span class="t-stars t-stars-corner">★★★★★</span>
+        </div>
+        <div class="t-wide-card">
+          <i class="fa-solid fa-quote-left t-quote-icon"></i>
+          <p>"From discovering to booking to attending — every step with Eventify is smooth, fast and enjoyable. Finally an event app done completely right."</p>
+          <div class="t-author" style="margin-top:14px"><div class="t-av" style="background:linear-gradient(135deg,#f953c6,#b91d73)">D</div><div><strong>Divya Menon</strong><small>Hyderabad · 22 events attended</small></div></div>
+          <span class="t-stars t-stars-corner">★★★★★</span>
+        </div>
+      </div>
+
+      <!-- Row 4: Mini review strips -->
+      <div class="t-mini-grid" style="margin-top:20px">
+        <div class="t-mini"><span class="t-stars">★★★★★</span><p>"Smooth, fast, professional. Exactly what event booking should be."</p><strong>— Arjun T., Kolkata</strong></div>
+        <div class="t-mini"><span class="t-stars">★★★★★</span><p>"Best event discovery platform in India. Love the dark mode!"</p><strong>— Meera S., Chennai</strong></div>
+        <div class="t-mini"><span class="t-stars">★★★★☆</span><p>"Organizer tools are top-notch. Managed 500 attendees with zero stress."</p><strong>— Sanjay K., Pune</strong></div>
+        <div class="t-mini"><span class="t-stars">★★★★★</span><p>"Discovered events I never would have found otherwise. Game changer!"</p><strong>— Ananya R., Delhi</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="margin-bottom:14px"><span class="logo-icon"><i class="fa-solid fa-bolt-lightning"></i></span><span>Planora</span></div>
+          <p>The modern platform to plan, promote, and experience events. Built for everyone, everywhere.</p>
+          <div class="social-links">
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="#" onclick="showPage('events');return false;">Browse Events</a>
+          <a href="#" onclick="showPage('create');return false;">Create Event</a>
+          <a href="#" onclick="showPage('calendar');return false;">Calendar</a>
+          <a href="#" onclick="showPage('dashboard');return false;">Dashboard</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About Us</a><a href="#">Blog</a><a href="#">Careers</a><a href="#">Press Kit</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:hello@eventify.com"><i class="fa-solid fa-envelope"></i> hello@eventify.com</a>
+          <a href="#"><i class="fa-solid fa-phone"></i> +91 9876543210</a>
+          <a href="#"><i class="fa-solid fa-location-dot"></i> Kolkata, India</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Planora. All rights reserved.</span>
+        <div><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════ PAGE: EVENTS ══════════════ -->
+<div class="page" id="page-events">
+  <div class="page-hero-sm"><div class="container"><h1>Discover Events</h1><p>Find your next unforgettable experience</p></div></div>
+  <div class="container section">
+    <div class="events-toolbar">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="event-search" oninput="filterEvents()" placeholder="Search events, artists, venues…" type="text"/>
+        <button class="clear-search" onclick="clearSearch()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="filter-row">
+        <select id="filter-category" onchange="filterEvents()">
+          <option value="">All Categories</option>
+          <option value="Music">Music</option><option value="Tech">Tech</option>
+          <option value="Food">Food &amp; Drink</option><option value="Sports">Sports</option>
+          <option value="Art">Art</option><option value="Business">Business</option>
+          <option value="Health">Health &amp; Wellness</option><option value="Comedy">Comedy</option>
+        </select>
+        <select id="filter-price" onchange="filterEvents()">
+          <option value="">Any Price</option><option value="free">Free</option><option value="paid">Paid</option>
+        </select>
+        <select id="filter-sort" onchange="filterEvents()">
+          <option value="date">Sort: Date</option><option value="price-low">Price: Low–High</option>
+          <option value="price-high">Price: High–Low</option><option value="name">Name A–Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="results-info" id="results-info">Showing all events</div>
+    <div class="events-grid" id="all-events-grid"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE: EVENT DETAIL ══════════════ -->
+<div class="page" id="page-detail"><div id="event-detail-content"></div></div>
+
+<!-- ══════════════ PAGE: CREATE EVENT ══════════════ -->
+<div class="page" id="page-create">
+  <div class="page-hero-sm"><div class="container"><h1>Create an Event</h1><p>Share your experience with the world</p></div></div>
+  <div class="container section">
+    <div class="create-layout">
+      <form id="create-event-form" onsubmit="submitCreateEvent(event)">
+        <div class="form-card">
+          <h3><i class="fa-solid fa-pen-to-square"></i> Event Details</h3>
+          <div class="form-group"><label>Event Title *</label><input id="ce-title" placeholder="Give your event a catchy name" required type="text"/></div>
+          <div class="form-group"><label>Description *</label><textarea id="ce-desc" placeholder="Tell attendees what to expect…" required rows="4"></textarea></div>
+          <div class="form-row">
+            <div class="form-group"><label>Category *</label>
+              <select id="ce-category" required>
+                <option value="">Select category</option>
+                <option value="Music">🎵 Music</option><option value="Tech">💻 Tech</option>
+                <option value="Food">🍽 Food &amp; Drink</option><option value="Sports">⚽ Sports</option>
+                <option value="Art">🎨 Art</option><option value="Business">💼 Business</option>
+                <option value="Health">🧘 Health &amp; Wellness</option><option value="Comedy">😄 Comedy</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Location *</label><input id="ce-location" placeholder="Venue, City" required type="text"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Date *</label><input id="ce-date" required type="date"/></div>
+            <div class="form-group"><label>Time *</label><input id="ce-time" required type="time"/></div>
+          </div>
+        </div>
+        <div class="form-card">
+          <h3><i class="fa-solid fa-image"></i> Event Image</h3>
+          <div class="image-upload-area" id="image-upload-area" onclick="document.getElementById('ce-image').click()">
+            <div id="upload-placeholder"><i class="fa-solid fa-cloud-arrow-up"></i><p>Click to upload image</p><small>JPG, PNG, GIF up to 10MB</small></div>
+            <img alt="" id="image-preview" src="" style="display:none;max-width:100%;border-radius:12px"/>
+          </div>
+          <input accept="image/*" id="ce-image" onchange="previewImage(event)" style="display:none" type="file"/>
+        </div>
+        <div class="form-card">
+          <h3><i class="fa-solid fa-ticket"></i> Ticket Settings</h3>
+          <div class="tt-toggle">
+            <button class="tt-btn active" id="tt-free" onclick="setTicketType('free')" type="button">Free</button>
+            <button class="tt-btn" id="tt-paid" onclick="setTicketType('paid')" type="button">Paid</button>
+          </div>
+          <div class="form-group" id="price-input" style="display:none"><label>Ticket Price (₹)</label><input id="ce-price" min="0" placeholder="0" type="number"/></div>
+          <div class="form-group"><label>Total Tickets Available</label><input id="ce-tickets" min="1" placeholder="100" type="number" value="100"/></div>
+        </div>
+        <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center;margin-top:4px" type="submit"><i class="fa-solid fa-rocket"></i> Publish Event</button>
+      </form>
+      <div>
+        <div class="preview-card">
+          <div class="preview-img"><img alt="Preview" id="preview-img-card" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&h=220&fit=crop"/></div>
+          <div class="preview-body">
+            <span class="ev-tag" id="preview-tag">Category</span>
+            <h3 id="preview-title">Your Event Title</h3>
+            <p id="preview-desc" style="font-size:.85rem;color:var(--text2);margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">Your event description will appear here…</p>
+            <div class="ev-meta">
+              <span id="preview-date"><i class="fa-regular fa-calendar"></i> Date TBD</span>
+              <span id="preview-loc"><i class="fa-solid fa-location-dot"></i> Location TBD</span>
+            </div>
+            <div id="preview-price" style="font-weight:700;color:var(--primary);margin-top:12px;font-size:1.1rem">Free</div>
+          </div>
+        </div>
+        <p style="text-align:center;font-size:.8rem;color:var(--text3);margin-top:10px;font-style:italic">Live Preview</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE: CALENDAR ══════════════ -->
+<div class="page" id="page-calendar">
+  <div class="page-hero-sm"><div class="container"><h1>Event Calendar</h1><p>Browse events by date</p></div></div>
+  <div class="container section">
+    <div class="cal-layout">
+      <div class="cal-wrap">
+        <div class="cal-nav">
+          <button onclick="changeMonth(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+          <span id="cal-month-label">Month Year</span>
+          <button onclick="changeMonth(1)"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+      <div class="cal-events-panel"><h3>Events This Month</h3><div id="calendar-events-list"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE: DASHBOARD ══════════════ -->
+<div class="page" id="page-dashboard" style="padding-top:0">
+  <div class="dash-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo"><i class="fa-solid fa-bolt-lightning"></i> Eventify</div>
+      <nav class="sidebar-nav">
+        <a class="sb-link active" data-tab="overview" href="#" onclick="switchTab('overview');return false;"><i class="fa-solid fa-gauge"></i>Dashboard</a>
+        <a class="sb-link" data-tab="my-bookings" href="#" onclick="switchTab('my-bookings');return false;"><i class="fa-solid fa-ticket"></i>My Bookings</a>
+        <a class="sb-link" data-tab="my-events" href="#" onclick="switchTab('my-events');return false;"><i class="fa-solid fa-calendar-plus"></i>My Events</a>
+        <a class="sb-link" data-tab="payments" href="#" onclick="switchTab('payments');return false;"><i class="fa-solid fa-credit-card"></i>Payments</a>
+        <a class="sb-link" data-tab="reviews" href="#" onclick="switchTab('reviews');return false;"><i class="fa-solid fa-star"></i>Reviews</a>
+        <a class="sb-link" data-tab="settings" href="#" onclick="switchTab('settings');return false;"><i class="fa-solid fa-gear"></i>Settings</a>
+      </nav>
+      <button class="btn btn-ghost" onclick="showPage('home')" style="margin-top:auto;font-size:.85rem;justify-content:flex-start;padding:10px 14px;border-radius:10px;color:var(--text3)"><i class="fa-solid fa-arrow-left"></i>&nbsp;Back to Site</button>
+    </aside>
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+        <h2 id="dash-page-title">Dashboard</h2>
+        <div class="dash-welcome" id="dash-user-info">Welcome back!</div>
+      </div>
+
+      <div class="tab-content active" id="tab-overview">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="sc-icon" style="background:#667eea22;color:#667eea"><i class="fa-solid fa-ticket"></i></div><div><h3 id="stat-bookings">0</h3><p>My Bookings</p></div></div>
+          <div class="stat-card"><div class="sc-icon" style="background:#f093fb22;color:#f093fb"><i class="fa-solid fa-calendar-plus"></i></div><div><h3 id="stat-events">0</h3><p>My Events</p></div></div>
+          <div class="stat-card"><div class="sc-icon" style="background:#4ecdc422;color:#4ecdc4"><i class="fa-solid fa-users"></i></div><div><h3>1.2K</h3><p>Total Reach</p></div></div>
+          <div class="stat-card"><div class="sc-icon" style="background:#ffd93d22;color:#c9a800"><i class="fa-solid fa-star"></i></div><div><h3>4.9</h3><p>Avg Rating</p></div></div>
+        </div>
+        <div class="dash-card"><h3>Quick Actions</h3>
+          <div class="quick-actions">
+            <button class="qa-btn" onclick="showPage('events')"><i class="fa-solid fa-compass"></i>Browse Events</button>
+            <button class="qa-btn" onclick="showPage('create')"><i class="fa-solid fa-plus"></i>Create Event</button>
+            <button class="qa-btn" onclick="switchTab('my-bookings')"><i class="fa-solid fa-ticket"></i>View Bookings</button>
+            <button class="qa-btn" onclick="showPage('calendar')"><i class="fa-solid fa-calendar"></i>Calendar</button>
+          </div>
+        </div>
+        <div class="dash-card"><h3>Recent Activity</h3><div id="recent-activity"></div></div>
+      </div>
+
+      <div class="tab-content" id="tab-my-bookings">
+        <div class="tab-header"><h3>My Bookings</h3></div><div id="my-bookings-list"></div>
+      </div>
+      <div class="tab-content" id="tab-my-events">
+        <div class="tab-header"><h3>My Events</h3><button class="btn btn-primary btn-sm" onclick="showPage('create')"><i class="fa-solid fa-plus"></i>New Event</button></div>
+        <div id="my-events-list"></div>
+      </div>
+      <div class="tab-content" id="tab-payments">
+        <div class="tab-header"><h3>Payment History</h3></div><div id="payments-list"></div>
+      </div>
+      <div class="tab-content" id="tab-reviews">
+        <div class="tab-header"><h3>My Reviews</h3></div>
+        <div class="reviews-summary-box"><div class="rsb-big-num">4.9 <span>★</span></div><p>Based on 24 reviews</p></div>
+        <div id="reviews-list">
+          <div class="review-item"><div class="r-header"><strong>Rohan Kapoor</strong><span class="t-stars">★★★★★</span></div><p>"Excellent event! Very well organized and smooth experience."</p></div>
+          <div class="review-item"><div class="r-header"><strong>Anjali Singh</strong><span class="t-stars">★★★★★</span></div><p>"Amazing experience, would definitely attend again!"</p></div>
+          <div class="review-item"><div class="r-header"><strong>Vikram Nair</strong><span class="t-stars">★★★★☆</span></div><p>"Great event overall, very enjoyable despite minor timing issues."</p></div>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-settings">
+        <div class="tab-header"><h3>Account Settings</h3></div>
+        <form class="settings-form" onsubmit="saveSettings(event)">
+          <div class="form-card">
+            <h4>Profile Information</h4>
+            <div class="form-row">
+              <div class="form-group"><label>Full Name</label><input id="s-name" placeholder="Your name" type="text"/></div>
+              <div class="form-group"><label>Email</label><input id="s-email" placeholder="your@email.com" type="email"/></div>
+            </div>
+            <div class="form-group"><label>Bio</label><textarea id="s-bio" placeholder="Tell us about yourself…" rows="3"></textarea></div>
+          </div>
+          <div class="form-card">
+            <h4>Notifications</h4>
+            <label class="toggle-label"><input checked id="notif-email" type="checkbox"/>Email notifications for new events</label>
+            <label class="toggle-label"><input checked id="notif-booking" type="checkbox"/>Booking confirmation emails</label>
+            <label class="toggle-label"><input id="notif-reminders" type="checkbox"/>Event reminders</label>
+          </div>
+          <button class="btn btn-primary" type="submit">Save Changes</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ══ MODAL: LOGIN ══ -->
+<div class="modal-overlay" id="login-modal" onclick="closeModalOutside(event,'login-modal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login-modal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-header">
+      <div class="modal-logo"><i class="fa-solid fa-bolt-lightning"></i></div>
+      <h2>Welcome Back</h2><p>Sign in to your Eventify account</p>
+    </div>
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group"><label>Email</label><input id="login-email" placeholder="your@email.com" required type="email"/></div>
+      <div class="form-group"><label>Password</label>
+        <div class="pass-wrap"><input id="login-pass" placeholder="••••••••" required type="password"/><button onclick="togglePass('login-pass')" type="button"><i class="fa-solid fa-eye"></i></button></div>
+      </div>
+      <div class="form-error" id="login-error"></div>
+      <button class="btn btn-primary btn-full" type="submit">Sign In</button>
+    </form>
+    <p class="modal-switch">Don't have an account? <a href="#" onclick="switchModal('login-modal','signup-modal');return false;">Sign Up</a></p>
+  </div>
+</div>
+
+<!-- ══ MODAL: SIGNUP ══ -->
+<div class="modal-overlay" id="signup-modal" onclick="closeModalOutside(event,'signup-modal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('signup-modal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-header">
+      <div class="modal-logo"><i class="fa-solid fa-bolt-lightning"></i></div>
+      <h2>Join Eventify</h2><p>Create your free account today</p>
+    </div>
+    <form onsubmit="handleSignup(event)">
+      <div class="form-group"><label>Full Name</label><input id="signup-name" placeholder="Your full name" required type="text"/></div>
+      <div class="form-group"><label>Email</label><input id="signup-email" placeholder="your@email.com" required type="email"/></div>
+      <div class="form-group"><label>Password</label>
+        <div class="pass-wrap"><input id="signup-pass" placeholder="Min 6 characters" required type="password"/><button onclick="togglePass('signup-pass')" type="button"><i class="fa-solid fa-eye"></i></button></div>
+      </div>
+      <div class="form-group"><label>Confirm Password</label><input id="signup-pass2" placeholder="Repeat password" required type="password"/></div>
+      <div class="form-error" id="signup-error"></div>
+      <button class="btn btn-primary btn-full" type="submit">Create Account</button>
+    </form>
+    <p class="modal-switch">Already have an account? <a href="#" onclick="switchModal('signup-modal','login-modal');return false;">Sign In</a></p>
+  </div>
+</div>
+
+<!-- ══ MODAL: BOOKING ══ -->
+<div class="modal-overlay" id="booking-modal" onclick="closeModalOutside(event,'booking-modal')">
+  <div class="modal" style="max-width:520px">
+    <button class="modal-close" onclick="closeModal('booking-modal')"><i class="fa-solid fa-xmark"></i></button>
+    <div id="booking-step-1">
+      <div class="modal-header"><h2>Book Tickets</h2><p id="booking-event-title-modal">Event Name</p></div>
+      <div class="ticket-selector">
+        <div class="ticket-row">
+          <div><strong>General Admission</strong><small id="ticket-price-label">Free</small></div>
+          <div class="qty-control">
+            <button onclick="changeQty(-1)" type="button">−</button>
+            <span id="ticket-qty">1</span>
+            <button onclick="changeQty(1)" type="button">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="booking-total"><span>Total:</span><strong id="booking-total-price">Free</strong></div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:16px 0"/>
+      <div class="form-group"><label>Full Name *</label><input id="b-name" placeholder="Your name" type="text"/></div>
+      <div class="form-group"><label>Email *</label><input id="b-email" placeholder="your@email.com" type="email"/></div>
+      <div id="payment-section" style="display:none">
+        <div class="form-group"><label>Card Number</label><input id="b-card" maxlength="19" oninput="formatCard(this)" placeholder="4242 4242 4242 4242" type="text"/></div>
+        <div class="form-row">
+          <div class="form-group"><label>Expiry</label><input maxlength="5" placeholder="MM/YY" type="text"/></div>
+          <div class="form-group"><label>CVV</label><input maxlength="3" placeholder="123" type="text"/></div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="confirmBooking()" style="margin-top:8px"><i class="fa-solid fa-lock"></i> Confirm Booking</button>
+    </div>
+    <div id="booking-step-2" style="display:none">
+      <div class="booking-success">
+        <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <h2>Booking Confirmed! 🎉</h2>
+        <p>Your tickets are booked. Check your email for confirmation.</p>
+        <div class="booking-ref">Ref: <strong id="booking-ref-num">#EVT0000</strong></div>
+        <button class="btn btn-primary" onclick="closeModal('booking-modal');showPage('dashboard');switchTab('my-bookings')">View My Bookings</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
